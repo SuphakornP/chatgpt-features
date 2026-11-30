@@ -36,8 +36,8 @@
       whenToUse: "สร้าง resource hub, dashboard, tracker, request form หรือเครื่องมือคำนวณจากเอกสารและข้อมูลที่มีอยู่",
       howToStart: "บอกว่าเว็บไซต์มีไว้ให้ใคร ใช้ทำอะไร และอ้างอิงข้อมูลชุดไหน แล้ว review และปรับจากผลลัพธ์จริง",
       surfaces: ["Web", "Desktop app"],
-      availability: "การสร้างและแชร์ขึ้นกับบัญชีและ workspace settings โดย Enterprise ต้องให้ admin เปิด Sites ก่อน การสร้างและแก้เว็บนับเป็น Codex usage ส่วน hosting ฟรีถึง 31 ธันวาคม 2026 และจะดู traffic กับ storage ของแต่ละ Site ได้ตั้งแต่ 1 ธันวาคม 2026",
-      limitations: "ตั้งแต่ 1 มกราคม 2027 Plus, Pro และ Business จ่ายค่า hosting ส่วนเกินโควตารายเดือนที่ใช้ร่วมกันทุก Site: Plus 125 credits, Pro 375 credits, Business 125 credits ต่อ seat; Enterprise คิดตามสัญญา โดยแบบ credit-based ใช้ credit pool ขององค์กร รองรับ HTTP, HTTPS และ WebSockets แต่ไม่รองรับ raw TCP บาง framework, private network และ background service ใช้ไม่ได้ ส่วน D1 จำกัดที่ 10 GB ต่อ Site",
+      availability: "การสร้างและแชร์ขึ้นกับบัญชีและ workspace settings โดย Enterprise ต้องให้ admin เปิด Sites ก่อน; ดู Usage and cost สำหรับ hosting allowance, rates และการประเมินค่าใช้จ่ายรายเดือน",
+      limitations: "รองรับ HTTP, HTTPS และ WebSockets แต่ไม่รองรับ raw TCP; บาง framework, private network และ background service ใช้ไม่ได้ ส่วน D1 จำกัดที่ 10 GB ต่อ Site",
       prompt: "@Sites สร้าง resource hub website จากรายการเอกสารนี้ ให้ค้นและกรองตามหัวข้อได้ รองรับมือถือ และตรวจว่าลิงก์ต้นทางเปิดได้สำหรับผู้ชมที่กำหนด",
       officialUrl: "https://learn.chatgpt.com/docs/sites"
     },
@@ -92,6 +92,19 @@
       limitations: "Save version กับ deploy เป็นคนละขั้น; อย่าใส่ secrets ใน prompt หรือ hosting.json; การ Delete site เป็นถาวรและกู้คืนไม่ได้",
       prompt: "ตรวจ Site นี้แบบ read-only แสดง version ที่ live, saved versions และ analytics ที่มี พร้อมอธิบายว่า setting ใดต้องใช้สิทธิ์ owner",
       officialUrl: "https://learn.chatgpt.com/docs/sites/managing-a-site"
+    },
+    {
+      id: "sites-usage-cost",
+      category: "sites",
+      name: "Usage and cost",
+      thaiPromise: "แยก Codex usage สำหรับสร้างและแก้เว็บ ออกจาก hosting usage สำหรับ traffic และ storage เพื่อประเมินค่าใช้จ่ายก่อนเผยแพร่",
+      whenToUse: "เมื่อวางแผนหลาย Sites, เพิ่ม database, file uploads, custom domain หรือเชื่อมระบบ private ขององค์กร",
+      howToStart: "เปิด cost estimator ในเอกสาร เลือก plan แล้วใส่ requests ต่อเดือน, database storage และ file storage; เลือก This Site has a database แม้ database ยังว่าง แล้วบวกค่า custom domains และ Site–tunnel connections แยก",
+      surfaces: ["Web", "Desktop app", "Published site"],
+      availability: "มีแผนแสดง hosting usage ใน app ตั้งแต่ 1 มกราคม 2027; hosting ฟรีถึง 31 มกราคม 2027 และมีแผนคิดส่วนเกิน allowance สำหรับ Plus, Pro และ Business ตั้งแต่ 1 กุมภาพันธ์ 2027; allowance รายเดือนใช้ร่วมกันทุก Site: Plus 125 credits, Pro 375 credits, Business 125 credits ต่อ seat; Enterprise เป็นไปตามสัญญา โดยแบบ credit-based ใช้ credit pool ขององค์กร",
+      limitations: "Rates เป็นค่าประมาณ: Site ที่มี storage รวม database ว่าง 25 credits/เดือน, traffic 15 credits/100,000 requests, database 150 และ files 3.75 credits/GiB/เดือน; หนึ่ง page visit มักสร้าง 30–50 requests; custom domain 25 credits/เดือน ไม่รวมจด domain; Enterprise Site–tunnel pair 125 credits/30 วัน คิดตามวันและนับแต่ละคู่ต่อวัน UTC แม้ไม่ได้ publish หรือไม่มี traffic",
+      prompt: "ประเมิน hosting usage ของ Sites ทั้งหมดใน plan นี้ แยก traffic, database, files, custom domains และ Site–tunnel connections เทียบ monthly allowance ระบุ assumptions และแยก Codex usage สำหรับสร้างและแก้เว็บออกจาก hosting",
+      officialUrl: "https://learn.chatgpt.com/docs/sites/usage-and-cost"
     },
     {
       id: "build-plugins",
@@ -190,10 +203,10 @@
       name: "Browser",
       thaiPromise: "ให้ ChatGPT เปิดเว็บไซต์ อ่าน state ปัจจุบัน และทำ multi-step action โดยคุณยังควบคุมอยู่",
       whenToUse: "เปรียบเทียบตัวเลือก ทำงานบนเว็บไซต์ที่ต้อง sign in ตรวจ localhost หรือ review UI จากสิ่งที่ render จริง",
-      howToStart: "เปิด built-in browser หรือเรียก @Browser ใน Desktop; บน web/mobile เริ่ม task ใน Work แล้ว sign in ตาม flow ที่แสดง; ใน Codex Cloud task ที่มี browser access ระบุคำสั่งเปิด app, port และ behavior ที่จะตรวจ พร้อมขอ reload เพื่อยืนยันว่าข้อมูลบันทึกแล้ว",
+      howToStart: "เปิด built-in browser หรือเรียก @Browser ใน Desktop; บน web/mobile เริ่ม task ใน Work แล้ว sign in ตาม flow ที่แสดง; ใน Codex Cloud ระบุคำสั่งเปิด app, port และ behavior แล้วขอ reload ตรวจผล หากมี Desktop panel ให้ดูงานหรือเลือก Take over และ Return control",
       surfaces: ["Web Work", "Mobile Work", "Desktop app", "Codex Cloud"],
-      availability: "Built-in browser ไม่มีใน Codex CLI และ IDE extension; website sign-in บน cloud browser ใช้ได้บน web/mobile สำหรับ Plus และ Pro ตาม rollout; งาน visual judgment ควรเลือก GPT-6.2 Astra เมื่อมี",
-      limitations: "Built-in browser automate file upload ไม่ได้; browser และ cloud profiles แยกจาก browser ปกติ; บางเว็บบล็อก automation หรือใช้ CAPTCHA; Codex Cloud ต้องเตรียม app dependencies และ network access หรือ local test data; page content เป็น untrusted input และ sensitive actions ต้อง review",
+      availability: "Built-in browser ไม่มีใน Codex CLI และ IDE extension; website sign-in บน cloud browser ใช้ได้บน web/mobile สำหรับ Plus และ Pro ตาม rollout; Codex Cloud ใช้ Browser Use หรือ Computer Use ได้เมื่อ task มีสิทธิ์ โดยไม่ต้องติดตั้ง Playwright; งาน visual judgment ควรเลือก GPT-6.2 Astra เมื่อมี",
+      limitations: "Built-in browser automate file upload ไม่ได้; profiles แยกจาก browser ปกติ บางเว็บบล็อก automation หรือใช้ CAPTCHA; localhost ใน Cloud หมายถึงเครื่องของ task; headless Playwright tests เป็นอีกวิธีที่ต้องเตรียม package, browser binaries และ dependencies เอง; ตรวจ network access หรือใช้ local test data; Enterprise Cloud ยังอยู่ใต้ Agent Security; page content เป็น untrusted input และ sensitive actions ต้อง review",
       prompt: "เปิด localhost ของโปรเจกต์ ตรวจ checkout ทั้ง desktop/mobile แล้วสรุป defect พร้อม screenshot และขั้นตอน reproduce",
       officialUrl: "https://learn.chatgpt.com/docs/browser"
     },
@@ -348,7 +361,7 @@
       whenToUse: "งานที่ต้องติดตามหลายวัน เชื่อมข้อมูลจากหลายที่ หรือควรเดินต่อระหว่าง conversations โดยไม่ต้องเริ่ม context ใหม่ทุกครั้ง",
       howToStart: "สร้าง dot ใน ChatGPT mobile app, Desktop app หรือ desktop browser; บนมือถือปรับชื่อ รูปลักษณ์ และเชื่อม plugins ได้ เชื่อม computers ผ่าน app บนแต่ละเครื่องแล้วบอก dot ว่าให้ใช้งานเครื่องไหน",
       surfaces: ["Desktop browser", "Desktop app", "Mobile app", "Slack", "iMessage", "RCS (Android)"],
-      availability: "Pro 100/200/500 ทยอยเปิดให้ผู้ใช้อายุ 18 ปีขึ้นไปนอก EEA, UK และ Switzerland; Business Premium ขึ้นกับภูมิภาคที่ ChatGPT รองรับและสิทธิ์ workspace; Enterprise, Edu และ Healthcare เปิดทั่วไปใน workspace ที่เข้าเงื่อนไข ตั้งแต่ 18 พฤศจิกายน 2026 เปิดเป็นค่าเริ่มต้นเว้นแต่ workspace เลือกปิด โดยยังขึ้นกับสิทธิ์และภูมิภาคที่รองรับ; Texting beta ยังทยอยเปิดให้ ChatGPT Pro ในสหรัฐฯ",
+      availability: "Pro 100/200/500 ใช้ได้สำหรับผู้ใช้อายุ 18 ปีขึ้นไปนอก EEA, UK และ Switzerland; Plus ทยอยเปิดให้ผู้ใช้บางส่วนที่เข้าเงื่อนไขเดียวกัน; Business Premium ยังทยอยเปิดตามภูมิภาคและสิทธิ์ workspace ส่วน Business Standard ที่เข้าเงื่อนไขสร้าง personal dot ได้คนละหนึ่งตัวใน Business workspace โดยมี usage limits; Enterprise, Edu และ Healthcare เปิดเป็นค่าเริ่มต้นตั้งแต่ 18 พฤศจิกายน 2026 ใน workspace ที่เข้าเงื่อนไขเว้นแต่เลือกปิด; Texting beta ทยอยเปิดให้ ChatGPT Pro ในสหรัฐฯ แคนาดา และเม็กซิโก",
       limitations: "ตรวจ eligibility และ regional availability ล่าสุดจากลิงก์ที่หน้า Learn ระบุ; Mobile web ไม่รองรับ; dot อาจทำผิดพลาดและทุก action ยังอยู่ใต้ permissions, approvals และ safeguards; การหยุดงานไม่ย้อน action ที่ทำเสร็จแล้ว",
       prompt: "ช่วยดูแล launch plan นี้ต่อเนื่อง ติดตาม decisions, deadlines และสิ่งที่รอคำตอบ ร่างข้อความให้ review แต่ห้ามส่ง และแจ้งเฉพาะเรื่องที่ต้องตัดสินใจ",
       officialUrl: "https://learn.chatgpt.com/docs/dots"
@@ -361,7 +374,7 @@
       whenToUse: "เมื่อสร้าง dot ใหม่หรือขยายจาก conversation ธรรมดาไปสู่งานที่ต้องติดตามและ follow through ต่อเนื่อง",
       howToStart: "เปิด dots ใน ChatGPT mobile app, Desktop app หรือ desktop browser ตั้งชื่อและรูปลักษณ์ เชื่อม email, calendar หรือ files ตามต้องใช้ แล้วอธิบาย outcome, sources, decisions และจังหวะแจ้งเตือน",
       surfaces: ["Desktop browser", "Desktop app", "Mobile app"],
-      availability: "สิทธิ์ใช้ dots ขึ้นกับ plan, region และ workspace settings; Pro และ Business Premium ยังทยอยเปิดให้บัญชีที่เข้าเงื่อนไข สร้างและใช้ dot ผ่าน ChatGPT mobile app เวอร์ชันล่าสุด, Desktop app หรือ desktop browser",
+      availability: "สิทธิ์ใช้ dots ขึ้นกับ plan, region และ workspace settings ตามหน้า Overview; สร้างและใช้ dot ผ่าน ChatGPT mobile app เวอร์ชันล่าสุด, Desktop app หรือ desktop browser",
       limitations: "Mobile web ไม่รองรับ; app, messaging channel และ computer เป็นคนละ connection การเชื่อมอย่างหนึ่งไม่ให้สิทธิ์อีกอย่างโดยอัตโนมัติ",
       prompt: "ช่วยดูแล offsite นี้ ใช้ plan และ venue emails เพื่อติดตาม decisions, deadlines และ unanswered questions แจ้งเมื่อฉันต้องตัดสินใจ และร่าง reply ไว้ให้ review",
       officialUrl: "https://learn.chatgpt.com/docs/dots/getting-started"
@@ -374,7 +387,7 @@
       whenToUse: "เมื่อต้อง steer งาน เช็ก progress หรือตัดสินใจจากอุปกรณ์และช่องทางที่สะดวกในขณะนั้น",
       howToStart: "เชื่อมช่องทางจากโปรไฟล์ของ dot หากใช้ Texting ให้เลือก Texting ยืนยันเบอร์โทร แล้วบันทึก contact ของ dot ส่ง iMessage จากเบอร์ที่ยืนยัน หรือเปิด RCS บน Android; บน iOS กด notification ค้างเพื่อตอบ หรือเลือก dot ใน Share sheet แล้วตรวจเนื้อหาก่อน Send และยังเปิดผ่าน Your dot widget หรือ Open your dot shortcut ได้",
       surfaces: ["ChatGPT", "Voice", "Slack", "Mobile app", "iOS notifications", "iOS Share sheet", "iOS widgets", "Apple Shortcuts", "iMessage", "RCS (Android)"],
-      availability: "Texting beta ทยอยเปิดให้ผู้ใช้ ChatGPT Pro ในสหรัฐฯ ส่วน iOS widgets และ Shortcuts ทยอยเปิดตั้งแต่ ChatGPT 1.2026.279 สำหรับบัญชีที่ใช้ dot ได้ และยังไม่รองรับ mobile web",
+      availability: "Texting beta ทยอยเปิดให้ผู้ใช้ ChatGPT Pro ในสหรัฐฯ แคนาดา และเม็กซิโก ส่วน iOS widgets และ Shortcuts ทยอยเปิดตั้งแต่ ChatGPT 1.2026.279 สำหรับบัญชีที่ใช้ dot ได้ และยังไม่รองรับ mobile web",
       limitations: "Texting ใช้ได้เฉพาะแชตตัวต่อตัว ไม่รองรับกลุ่ม การโทร หรือ FaceTime การยืนยันเบอร์ไม่ได้ให้สิทธิ์อ่านข้อความอื่นในเครื่อง หากต้องอนุมัติงานให้เปิดลิงก์ไปที่ ChatGPT ข้อความแยกตามช่องทาง การแชร์บริบทส่วนตัวต้องได้รับอนุญาต การเพิ่ม dot เข้าช่องทางไม่ได้ตั้งให้ติดตามอัตโนมัติ และใช้ Dictation ระหว่างสายไม่ได้",
       prompt: "เก็บ routine progress ไว้ใน ChatGPT แต่ส่ง Slack DM เมื่อ deadline เสี่ยงหรือมี decision ที่ต้องการฉัน พร้อมบอก source และทางเลือก",
       officialUrl: "https://learn.chatgpt.com/docs/dots/channels"
@@ -543,7 +556,7 @@
       chapter: "intro",
       type: "cover",
       eyebrow: "CHATGPT + CODEX / FEATURE",
-      title: "41 Features.\nจากคำสั่งเดียว\nสู่ระบบงานที่เดินต่อได้",
+      title: "42 Features.\nจากคำสั่งเดียว\nสู่ระบบงานที่เดินต่อได้",
       lead: "คู่มือภาษาไทยแบบ Web Slide สำหรับเลือกและใช้ Feature ให้ตรงกับงานจริง",
       author: "Suphakorn P.",
       featureIds: []
@@ -766,9 +779,9 @@
       type: "chapter",
       eyebrow: "03 / SITES",
       title: "จาก Brief\nสู่เว็บไซต์\nที่กลับมาใช้ต่อได้",
-      lead: "Sites ช่วยสร้างเว็บ เชื่อมข้อมูล และเลือกผู้ชม การสร้างและแก้เว็บนับเป็น Codex usage ส่วน hosting ฟรีถึง 31 ธันวาคม 2026",
-      count: "05",
-      featureIds: ["sites", "sites-create", "sites-data", "sites-publish", "sites-manage"]
+      lead: "Sites ช่วยสร้างเว็บ เชื่อมข้อมูล และเลือกผู้ชม การสร้างและแก้เว็บนับเป็น Codex usage ส่วน hosting ฟรีถึง 31 มกราคม 2027; ดู Usage and cost เพื่อประเมิน traffic และ storage",
+      count: "06",
+      featureIds: ["sites", "sites-create", "sites-data", "sites-publish", "sites-manage", "sites-usage-cost"]
     },
     {
       id: "build-and-connect-site",
@@ -878,7 +891,7 @@
       type: "finder",
       eyebrow: "INTERACTIVE INDEX",
       title: "ควรใช้ Feature ไหน?",
-      lead: "ค้นหรือกรอง 41 Features แล้วเปิด detail เพื่อดู When to use, How to start, availability, limitations และ official source",
+      lead: "ค้นหรือกรอง 42 Features แล้วเปิด detail เพื่อดู When to use, How to start, availability, limitations และ official source",
       featureIds: features.map((feature) => feature.id)
     },
     {
@@ -912,10 +925,10 @@
   window.FEATURE_ATLAS = {
     meta: {
       title: "ChatGPT + Codex Features",
-      description: "Web Slide ภาษาไทยอธิบาย 41 Features จากเอกสารทางการ OpenAI",
+      description: "Web Slide ภาษาไทยอธิบาย 42 Features จากเอกสารทางการ OpenAI",
       officialOverview: "https://learn.chatgpt.com/docs/features",
-      checkedAt: "23 พฤศจิกายน 2026",
-      counts: { workflows: 9, capabilities: 12, sites: 5, dots: 6, space: 5, reference: 4 }
+      checkedAt: "30 พฤศจิกายน 2026",
+      counts: { workflows: 9, capabilities: 12, sites: 6, dots: 6, space: 5, reference: 4 }
     },
     categories: {
       workflows: { label: "Workflows", thai: "จัดงานให้เดินต่อ", code: "W" },

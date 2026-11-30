@@ -2922,7 +2922,7 @@ body[data-mode="read"] .slide__frame {
   }
 
   .utility-button--accent::after {
-    content: "41";
+    content: "42";
     font-size: 0.7rem;
     font-weight: 600;
   }
