@@ -2659,9 +2659,6 @@ body[data-mode="read"] .slide__frame {
   }
 
   .utility-button--accent .utility-button__label {
-    max-width: 74px;
-    overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
@@ -2917,12 +2914,11 @@ body[data-mode="read"] .slide__frame {
     display: none;
   }
 
-  .utility-button--accent .utility-button__label {
+  .utility-button--accent .utility-button__label span {
     display: none;
   }
 
-  .utility-button--accent::after {
-    content: "42";
+  .utility-button--accent .utility-button__label {
     font-size: 0.7rem;
     font-weight: 600;
   }
