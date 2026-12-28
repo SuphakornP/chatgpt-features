@@ -8,9 +8,9 @@
       name: "Projects and chats",
       thaiPromise: "รวม chats, files, instructions และ sources ที่เกี่ยวข้องไว้ด้วยกัน เพื่อให้ context เดิมเดินทางต่อไปกับงาน",
       whenToUse: "งานต่อเนื่องหลาย deliverables, งานที่ใช้ source ชุดเดิมซ้ำ หรือ codebase ที่ต้องแยกหลาย chats ตาม outcome",
-      howToStart: "สร้าง Project แล้วเริ่ม chat ภายในนั้น; ใน Desktop app สามารถ attach หลาย folders หากต้องใช้ local folder ขณะทำงานต่อข้ามอุปกรณ์ ให้เริ่ม Cloud task ใหม่หลัง workspace เปิด local computer access และให้เครื่องที่เก็บ folder online และ connected; ล็อก chat ผ่านเมนู (…) > Lock chat แล้วใช้ PIN เปิดที่ Projects > Locked chats",
+      howToStart: "สร้าง Project แล้วเริ่มแชตในนั้น บนเดสก์ท็อปใช้ Edit project > Add folder เพื่อแนบโฟลเดอร์ และ Make primary เพื่อเลือกโฟลเดอร์หลัก หากจะใช้โฟลเดอร์ข้ามอุปกรณ์ ให้เริ่มงานใหม่บนคลาวด์หลัง workspace เปิด local computer access และเชื่อมต่อเครื่องที่เก็บไฟล์ไว้ ล็อกแชตผ่าน (…) > Lock chat แล้วใช้ PIN เปิดที่ Projects > Locked chats",
       surfaces: ["Web", "Desktop app", "Mobile app", "Work Cloud", "Codex CLI", "IDE extension"],
-      availability: "โปรเจกต์ในเครื่องแนบหลายโฟลเดอร์ได้ โดยใช้โฟลเดอร์หลักสำหรับ Git และการค้นหา AGENTS.md อัตโนมัติ ส่วน remote project รองรับหนึ่งโฟลเดอร์ การใช้ไฟล์ข้ามอุปกรณ์ขึ้นกับสิทธิ์ของ workspace ส่วน Locked chats ใช้กับแชตบนคลาวด์ที่เข้าเกณฑ์ใน ChatGPT ยกเว้นงานในเครื่องและบทสนทนา Codex",
+      availability: "โปรเจกต์ในเครื่องแนบหลายโฟลเดอร์ได้ ทุกโฟลเดอร์ที่แนบใช้ค้น อ่าน และแก้ไฟล์ได้ แต่ Git, pull request และ worktree ใช้โฟลเดอร์หลักเป็นค่าเริ่มต้น ระบบค้นหา AGENTS.md, skills และ config.toml อัตโนมัติจากโฟลเดอร์หลักเท่านั้น ส่วน remote project รองรับหนึ่งโฟลเดอร์ การใช้ไฟล์ข้ามอุปกรณ์ขึ้นกับสิทธิ์ของ workspace ส่วน Locked chats ใช้กับแชตบนคลาวด์ที่เข้าเกณฑ์ใน ChatGPT ยกเว้นงานในเครื่องและบทสนทนา Codex",
       limitations: "ChatGPT Project บน web ไม่เข้าถึง local folder โดยตรง; conversation sync ไม่ได้ upload ทั้ง folder และขั้นตอนที่ต้องใช้ local files/tools ยังต้องมี connected computer; Projects view ไม่มีใน CLI และ IDE extension; Lock chat นำ chat ออกจาก project จึงไม่เข้าถึง instructions/files/memory ของ project; กด Lock now เมื่อเสร็จและ refresh อุปกรณ์อื่นก่อนแชร์หน้าจอ; Reset PIN ลบ locked chats และข้อมูลที่ป้องกันด้วย PIN นี้เท่านั้นอย่างถาวร",
       prompt: "สร้าง Project สำหรับงานเปิดตัวสินค้า รวม brief, research และ brand guide แล้วแยก chat สำหรับ strategy, copy และ QA",
       officialUrl: "https://learn.chatgpt.com/docs/projects"
@@ -140,7 +140,7 @@
       whenToUse: "งานตรวจซ้ำ รายงานประจำ monitoring หรือ workflow ที่ควรเริ่มเมื่อ Gmail, Slack หรือ GitHub มี event ตรงเงื่อนไข",
       howToStart: "ทดสอบ prompt ใน chat ปกติก่อน แล้วสร้าง task ใน Scheduled; บน web/mobile เชื่อม app และบอก event ที่ต้องเฝ้า หรือเลือก schedule ตามเวลา",
       surfaces: ["Web", "Mobile", "Desktop app"],
-      availability: "Event-triggered tasks ใช้ได้บน web และ mobile สำหรับ eligible plans ตาม workspace settings; local scheduled task ต้องเปิดเครื่องและ app ไว้",
+      availability: "งานที่เริ่มจากเหตุการณ์ในแอปใช้ได้บนเว็บและมือถือ ตามแผนและการตั้งค่า workspace งานที่ต้องใช้ไฟล์ในเครื่องต้องเปิดเครื่องและแอปไว้ ส่วน Team Tasks ทำงานบนคลาวด์ผ่านบัญชีบริการและแอปที่ทีมเชื่อมไว้",
       limitations: "Event trigger ใช้ Gmail, Slack หรือ GitHub และรวมกับตารางเวลาใน task เดียวกันไม่ได้ สร้างได้จาก web หรือ mobile หากงาน Codex ที่ใช้ ChatGPT sign-in ยังระบุ GPT-5.5 ซึ่งเลิกใช้เมื่อ 14 ตุลาคม 2026 ให้เปลี่ยนเป็น gpt-6.2-sol เมื่อ plan และ workspace รองรับ",
       prompt: "เมื่อ pull request ที่ติด label urgent มี review หรือ commit ใหม่ ให้สรุปสิ่งที่เปลี่ยน ตรวจ blocker และรายงาน decision ที่ต้องมีคนเลือก",
       officialUrl: "https://learn.chatgpt.com/docs/automations"
@@ -150,7 +150,7 @@
       category: "workflows",
       name: "Long-running work",
       thaiPromise: "ให้ ChatGPT เดินงานหลายขั้นต่อเนื่องใน chat เดิม โดยมี outcome, constraints และ verification ที่ชัดเจน",
-      whenToUse: "migration, research, implementation หรือ deliverable ที่ต้องวางแผน ลงมือ ทดสอบ และปรับหลายรอบ",
+      whenToUse: "เมื่องานมีหลายช่วง เช่น ย้ายระบบทีละส่วน หรือรอความเห็นบนหน้าใน ChatGPT Space ให้ระบุว่าจะตรวจอะไร เมื่อมีความเห็นใหม่ให้ทำอะไร และหยุดเมื่อไร ใน Persistent mode คุณถามแทรกได้ แล้ว Codex จะทำงานที่ค้างต่อในรอบเดียวกัน",
       howToStart: "บน Desktop app เปิด Persistent mode ใน Settings > General จากนั้นเลือก GPT-6.3 Astra ใน model picker แล้วกด ∞ ข้างแถบ reasoning ระบุผลลัพธ์และวิธีตรวจว่างานเสร็จ หากโจทย์ยังไม่ชัด ให้เริ่มจาก /plan",
       surfaces: ["Web", "Desktop app", "Codex CLI", "IDE extension"],
       availability: "Persistent mode ปิดไว้เป็นค่าเริ่มต้น บน Desktop app ที่ใช้โมเดลรองรับ พิมพ์ /persistent หรือ /goal เพื่อเปิดโหมดนี้ได้ หากโมเดลไม่รองรับ /goal จะเริ่ม Goal mode ส่วน Codex CLI และ IDE extension ใช้ /goal ได้ บนเว็บให้ระบุผลลัพธ์ ข้อจำกัด และเกณฑ์ตรวจงานในแชต",
@@ -268,7 +268,7 @@
       name: "Plugins",
       thaiPromise: "ติดตั้ง reusable workflow ที่ bundle skills, MCP servers, browser extensions หรือ hooks ให้ ChatGPT และ Codex เรียกใช้ได้ถูกวิธี",
       whenToUse: "เชื่อมงานกับ Gmail, Drive, Slack หรือ GitHub ใช้ Capture บน Desktop เพื่อบันทึกวิดีโอหรือภาพหน้าจอแสดงผลของโค้ด สร้างภาพด้วย SVG & 3D Design หรือใช้ Apple Messages บน Mac",
-      howToStart: "ติดตั้งจาก Plugins บนเว็บหรือ Desktop หรือใช้ /plugins ใน Codex CLI แล้วเริ่ม session ใหม่ หากกำลังใช้ Codex Cloud ให้ถามว่ามีเครื่องมือใดในแชตนี้ หากขาดเครื่องมือ ให้ตรวจว่าเปิด plugin ใน workspace เดียวกันและเชื่อมบริการแล้ว จากนั้นถามซ้ำในแชตเดิม หากยังไม่พบจึงลองแชต Cloud ใหม่",
+      howToStart: "ติดตั้งจาก Plugins บนเว็บหรือเดสก์ท็อป หรือใช้ /plugins ใน Codex CLI แล้วเริ่ม session ใหม่ บางบริการทยอยเปิด Sign in with ChatGPT รุ่น beta เพื่อสร้างหรือเชื่อมบัญชี การลงชื่อเข้าใช้แชร์ชื่อ อีเมล และรูปโปรไฟล์ถ้ามี คุณต้องตรวจและอนุมัติสิทธิ์เข้าถึงข้อมูลหรือทำรายการแยกต่างหาก หากกำลังใช้ Codex Cloud ให้ถามว่ามีเครื่องมือใดในแชตนี้ หากขาดเครื่องมือ ให้ตรวจว่าเปิด plugin ใน workspace เดียวกันและเชื่อมบริการแล้ว จากนั้นถามซ้ำในแชตเดิม หากยังไม่พบจึงลองแชต Cloud ใหม่",
       surfaces: ["Web", "Desktop app", "Mobile", "Codex CLI", "Codex Cloud"],
       availability: "ใช้ Plugins ใน ChatGPT บนเว็บ เดสก์ท็อป และมือถือได้ ส่วน Codex ใช้ได้ใน Desktop, CLI และ Cloud ตามสิทธิ์ใน workspace รายการ Desktop only ต้องติดตั้งและใช้บนเดสก์ท็อป Apple Messages รองรับทุกแผนในแอปสำหรับ Mac รุ่น Apple Silicon (arm64) ใช้ได้จากแชตที่เข้าถึง Mac เครื่องนั้น โดยผู้ดูแลอาจปิดผ่าน Computer Use",
       limitations: "แชต Cloud ที่เปิดบนเดสก์ท็อปไม่ได้รับสิทธิ์ใช้ไฟล์หรือ plugin ในเครื่องโดยอัตโนมัติ IDE extension ยังไม่รองรับ Plugins และงาน ChatGPT ที่ควบคุมจากคลาวด์ไม่รองรับ plugin hooks ใน Apple Messages ค่าเริ่มต้นให้ตรวจผู้รับและอนุมัติก่อนส่งแต่ละครั้ง หากเลือก Always allow sending to this chat ระบบส่งครั้งต่อไปในแชตนั้นได้ทันที ถอนสิทธิ์ได้ที่ Settings > Computer use > Messages > Manage",
@@ -297,7 +297,7 @@
       howToStart: "บอกช่วงเวลาและแหล่งที่ต้องการค้น ถ้าต้องการรายงานจากหลายแหล่ง บนเว็บให้เปิดแชตแล้วเลือก + > Deep research ส่วน Desktop app ให้เปิด Plugins > Deep research แล้วเลือก Try now ใน CLI ใช้ codex --search เพื่อค้นข้อมูลล่าสุด หรือกำหนด web_search ตามนโยบายของทีม",
       surfaces: ["Web", "Desktop app", "Codex CLI", "IDE extension"],
       availability: "Deep research ขึ้นกับบัญชีและการตั้งค่า workspace ส่วน live search อาจถูกจำกัดด้วยนโยบายของ workspace",
-      limitations: "Search results เป็น untrusted input; cached/indexed search ลดความเสี่ยงบางส่วนแต่ไม่กำจัด prompt injection",
+      limitations: "ตรวจแหล่งที่มาก่อนใช้ผลค้นหา แม้ใช้ดัชนีที่เก็บไว้ก็ยังมีความเสี่ยงจาก prompt injection ใน Codex การค้นเว็บทำงานแยกจากเครือข่ายของคำสั่งในเครื่อง การปิดเครือข่ายใน sandbox จึงอาจยังค้นเว็บได้ และตัวกรองโดเมนของการค้นหาไม่ครอบคลุมคำสั่ง แอป หรือ MCP servers",
       prompt: "ค้น release notes ทางการใน 30 วันที่ผ่านมา เปรียบเทียบสิ่งที่เปลี่ยน และใส่ source link ต่อ claim",
       officialUrl: "https://learn.chatgpt.com/docs/web-search"
     },
@@ -307,7 +307,7 @@
       name: "Image generation",
       thaiPromise: "สร้างหรือแก้ภาพจาก text และ reference images สำหรับ UI assets, banners, backgrounds, illustrations และ spritesheets",
       whenToUse: "เมื่อ workflow ต้องการ visual output ใหม่ หรือแก้ภาพเดิมแบบเจาะจงโดยยังเก็บ reference ไว้",
-      howToStart: "อธิบายภาพและแนบ reference; ใน Desktop ใช้ Canvas view > Comment/Multi-select ส่งจุดแก้หลายภาพกลับเข้า chat; Codex เรียก $imagegen และ CLI แนบด้วย -i/--image",
+      howToStart: "บรรยายภาพและแนบภาพอ้างอิง บนเดสก์ท็อปเปิดภาพใน Focused view เพื่อตรวจทีละภาพ หรือใช้ Canvas view > Comment และ Multi-select เพื่อส่งจุดแก้หลายภาพในแชตเดียวกัน ใน Codex เรียก $imagegen ได้ บน CLI แนบภาพด้วย -i หรือ --image ส่วน IDE extension ให้กด Shift ค้างขณะลากภาพลงในช่องพิมพ์",
       surfaces: ["Web", "Desktop app", "Codex CLI", "IDE extension"],
       availability: "บน ChatGPT web ขึ้นกับ plan/workspace; built-in generation ใน Codex ใช้ gpt-image-2 และ batch ใหญ่สามารถใช้ OPENAI_API_KEY ตาม API pricing",
       limitations: "Image generation ใช้ general Codex included limits เร็วกว่างานคล้ายกันที่ไม่สร้างภาพเฉลี่ย 3–5 เท่าตาม quality/size; production typography ต้องตรวจทุกคำ",
@@ -359,7 +359,7 @@
       name: "Work with files",
       thaiPromise: "สร้าง แก้ และ review documents, presentations, spreadsheets และ PDFs รวมถึง HTML preview และ LaTeX source/PDF ใน Desktop app",
       whenToUse: "เมื่อผลลัพธ์ต้องถูกส่งต่อ เปิดตรวจ หรือแก้แบบเจาะจงใน page, slide, sheet, chart หรือ region",
-      howToStart: "บอกชนิดไฟล์ โครงสร้าง เนื้อหา path ปลายทาง และ checks ที่ต้องรัน; ใช้ annotation เมื่อ surface รองรับ",
+      howToStart: "ระบุชนิดไฟล์ โครงสร้าง เนื้อหา ตำแหน่งบันทึก และวิธีตรวจงาน บนเดสก์ท็อปใช้ annotation ชี้ข้อความในเอกสาร เซลล์ในตาราง หรือกราฟบนสไลด์ที่ต้องการแก้ บนเว็บให้ระบุหน้า สไลด์ หรือชีต พร้อมบอกส่วนที่ต้องคงเดิม แล้วตรวจชื่อและผลทดสอบของไฟล์ใหม่ก่อนดาวน์โหลด",
       surfaces: ["Web", "Desktop app", "Codex CLI", "IDE extension"],
       availability: "Preview/annotation ต่างกันตาม surface; Desktop มี HTML preview/source view และ standalone .tex พร้อม PDF preview เมื่อ built-in compiler พร้อมใช้",
       limitations: "CLI/IDE ไม่มี visual preview/annotation ในตัว; เมื่อ LaTeX compile ล้มเหลว อาจยังแสดง PDF ล่าสุดที่เคยสำเร็จ จึงต้องตรวจผล compile ก่อนส่งต่อ",
@@ -401,9 +401,22 @@
       howToStart: "เปิดโปรไฟล์ dot ผ่านเบราว์เซอร์บนคอมพิวเตอร์หรือแอปเดสก์ท็อป เลือก Email แล้วตรวจที่อยู่ก่อนกด Connect email เพราะเปลี่ยนภายหลังไม่ได้ ส่งงานจากอีเมลที่ใช้กับ ChatGPT บน Mac เปิด Customize > Menu bar > Show in menu bar ส่วน Apple Watch ให้ติดตั้ง ChatGPT แล้วเลือก Sign in with iPhone และยืนยันบน iPhone ที่จับคู่ไว้ สำหรับ Texting ให้ยืนยันเบอร์แล้วใช้ iMessage หรือเปิด RCS บน Android",
       surfaces: ["ChatGPT", "Voice", "Slack", "Email", "Mobile app", "Apple Watch", "Mac menu bar", "iOS notifications", "iOS Share sheet", "iOS widgets", "Apple Shortcuts", "iMessage", "RCS (Android)"],
       availability: "แถบเมนูใช้กับ dot หลักบน macOS 26 ขึ้นไป บน Apple Watch ใช้ได้เฉพาะ dot ต้องใช้ watchOS 26 ขึ้นไปและแอป ChatGPT ล่าสุดบน iPhone สำหรับผู้ใช้อายุ 18 ปีขึ้นไปในภูมิภาคที่รองรับบนแผน Plus, Pro หรือ Business ยกเว้นบัญชีที่เปิด Advanced Account Security และ workspace ที่บังคับ SSO ส่วน Texting beta ทยอยเปิดให้ Pro ในสหรัฐฯ แคนาดา และเม็กซิโก",
-      limitations: "เฉพาะเจ้าของ dot เท่านั้นที่สั่งงานทางอีเมลได้ การรับอีเมลจากคนอื่นทยอยเปิดแยกให้ Plus, Pro และ Business หากใช้ Enterprise หรือยังไม่ได้สิทธิ์ ให้ส่งต่ออีเมลเอง หากต้องการคำตอบส่วนตัวให้ส่งถึง dot คนเดียว เพราะ dot อาจตอบถึงผู้รับใน To หรือ Cc ด้วย การเพิ่ม dot ใน Slack ไม่ได้ตั้งงานติดตามอัตโนมัติ ส่วน Texting ใช้ได้เฉพาะแชตตัวต่อตัว ไม่รองรับกลุ่ม การโทร หรือ FaceTime และไม่ให้สิทธิ์อ่านข้อความอื่น หากต้องอนุมัติงานให้เปิดลิงก์ไปที่ ChatGPT ระหว่างโทรคุยกับ dot ใช้ Dictation ไม่ได้",
+      limitations: "เฉพาะเจ้าของ dot ที่สั่งงานทางอีเมลได้ ในระบบอีเมลใหม่ของ Enterprise ตัว dot รับและส่งอีเมลกับเจ้าของเท่านั้น แต่คนใน To หรือ Cc ยังได้รับต้นฉบับที่คุณส่ง ส่วน Plus, Pro และ Business ที่เปิดให้ติดต่อคนอื่นได้แล้ว dot อาจตอบถึงผู้รับเหล่านั้นด้วย หากต้องการคุยส่วนตัวให้ส่งถึง dot คนเดียว การเพิ่ม dot ใน Slack ไม่ได้ตั้งงานติดตามอัตโนมัติ Texting ใช้ได้เฉพาะแชตตัวต่อตัว ไม่รองรับกลุ่ม การโทร หรือ FaceTime และไม่ให้สิทธิ์อ่านข้อความอื่น หากต้องอนุมัติงานให้เปิดลิงก์ไปที่ ChatGPT ระหว่างโทรคุยกับ dot ใช้ Dictation ไม่ได้",
       prompt: "เก็บ routine progress ไว้ใน ChatGPT แต่ส่ง Slack DM เมื่อ deadline เสี่ยงหรือมี decision ที่ต้องการฉัน พร้อมบอก source และทางเลือก",
       officialUrl: "https://learn.chatgpt.com/docs/dots/channels"
+    },
+    {
+      id: "dots-meetings",
+      category: "dots",
+      name: "Meetings",
+      thaiPromise: "ให้ personal dot จดมติและงานที่ต้องทำต่อระหว่างประชุมบน Mac ถาม dot เป็นการส่วนตัวได้โดยกดรูปข้างตัวจับเวลา",
+      whenToUse: "เมื่อต้องการตั้งใจฟังโดยไม่พลาดข้อตกลงสำคัญ หลังประชุมให้เปิด Space > Meetings ใน workspace เดิม บันทึกอาจใช้เวลาสักครู่จึงจะปรากฏ มีเพียงคุณที่เห็นจนกว่าจะแชร์ ควรตรวจและลบข้อมูลอ่อนไหวก่อนส่งต่อ",
+      howToStart: "เปิด personal dot แล้วไปที่ Customize > Meetings อนุญาตให้ใช้ไมโครโฟน เชื่อมปฏิทิน และเปิดการแจ้งเตือน ทุกครั้งให้แจ้งว่า ChatGPT จะถอดเสียงและขอความยินยอมจากทุกคนก่อน หากมีใครไม่ยินยอม ห้ามบันทึก เมื่อทุกคนตกลงแล้วจึงเลือก Take notes จากการแจ้งเตือนหรือเมนู Meetings",
+      surfaces: ["ChatGPT desktop app (macOS)", "Personal dot", "Space > Meetings"],
+      availability: "ใช้ personal dot ใน workspace ของ ChatGPT Business หรือ Enterprise ที่มีสิทธิ์ พร้อมแอป ChatGPT สำหรับ macOS เวอร์ชัน 26.1218.0 ขึ้นไป ไม่มีค่าใช้จ่ายเพิ่มสำหรับการจดบันทึก ใน Enterprise ต้องเปิดสิทธิ์ให้ workspace หรือบทบาทของคุณก่อน",
+      limitations: "dot ไม่ปรากฏในรายชื่อผู้เข้าร่วมและไม่แจ้งคนอื่น แอปส่งเสียงจากไมโครโฟนและคอมพิวเตอร์ไปยัง OpenAI เพื่อถอดเสียง ใช้ Join & take notes เฉพาะเมื่อทุกคนตกลงไว้แล้วสำหรับครั้งนั้น การออกจากสายอาจไม่หยุดบันทึก ให้กดตัวจับเวลา เลือก Stop แล้วตรวจว่าหยุดแล้ว",
+      prompt: "จากการประชุมวางแผนเปิดตัววันที่ 15 ธันวาคม สรุปมติ งานที่ต้องทำ ผู้รับผิดชอบ และกำหนดส่ง แยกเรื่องที่ยังไม่ได้ตกลงไว้ต่างหาก แล้วร่างข้อความให้ฉันตรวจก่อนแชร์",
+      officialUrl: "https://learn.chatgpt.com/docs/dots/meetings"
     },
     {
       id: "dots-tasks-memory",
@@ -569,7 +582,7 @@
       chapter: "intro",
       type: "cover",
       eyebrow: "CHATGPT + CODEX / FEATURE",
-      title: "43 Features.\nจากคำสั่งเดียว\nสู่ระบบงานที่เดินต่อได้",
+      title: "44 Features.\nจากคำสั่งเดียว\nสู่ระบบงานที่เดินต่อได้",
       lead: "คู่มือภาษาไทยแบบ Web Slide สำหรับเลือกและใช้ Feature ให้ตรงกับงานจริง",
       author: "Suphakorn P.",
       featureIds: []
@@ -827,8 +840,8 @@
       eyebrow: "04 / CHATGPT DOTS",
       title: "มอบ Responsibility\nให้งานเดินต่อ\nระหว่างบทสนทนา",
       lead: "dot คือ always-on agent ที่รักษา context, ประสาน tasks และกลับมาหาคุณเมื่อมีผลลัพธ์หรือ decision ที่ต้องใช้ judgment",
-      count: "06",
-      featureIds: ["dots-overview", "dots-getting-started", "dots-messaging", "dots-tasks-memory", "dots-computers-apps", "dots-controls"]
+      count: "07",
+      featureIds: ["dots-overview", "dots-getting-started", "dots-messaging", "dots-meetings", "dots-tasks-memory", "dots-computers-apps", "dots-controls"]
     },
     {
       id: "dot-keeps-moving",
@@ -836,10 +849,10 @@
       type: "focus",
       eyebrow: "CHATGPT DOTS / RESPONSIBILITY",
       title: "ไม่ใช่แค่ตอบหนึ่งครั้ง\nแต่รับผิดชอบให้งานเดินต่อ",
-      lead: "เริ่มจาก responsibility ที่มี sources, boundaries และจังหวะขอ decision ชัดเจน แล้ว review สิ่งที่ dot ทำจริงเสมอ",
+      lead: "ใช้ Meetings บน Mac จดมติเมื่อทุกคนยินยอมให้บันทึกเสียงแล้ว จบประชุมให้กด Stop แล้วขอให้ dot สรุปงานที่ต้องทำต่อ",
       statement: "RESPONSIBILITY → FOLLOW THROUGH → DECISION",
       points: ["กำหนด outcome และ source of truth", "ตั้ง instructions ของ dot และ rules สำหรับ actions", "ตรวจ Activity, schedules และผลลัพธ์จริง"],
-      featureIds: ["dots-overview", "dots-tasks-memory", "dots-controls"]
+      featureIds: ["dots-meetings", "dots-tasks-memory", "dots-controls", "dots-overview"]
     },
     {
       id: "space",
@@ -904,7 +917,7 @@
       type: "finder",
       eyebrow: "INTERACTIVE INDEX",
       title: "ควรใช้ Feature ไหน?",
-      lead: "ค้นหรือกรอง 43 Features แล้วเปิด detail เพื่อดู When to use, How to start, availability, limitations และ official source",
+      lead: "ค้นหรือกรอง 44 Features แล้วเปิด detail เพื่อดู When to use, How to start, availability, limitations และ official source",
       featureIds: features.map((feature) => feature.id)
     },
     {
@@ -938,10 +951,10 @@
   window.FEATURE_ATLAS = {
     meta: {
       title: "ChatGPT + Codex Features",
-      description: "Web Slide ภาษาไทยอธิบาย 43 Features จากเอกสารทางการ OpenAI",
+      description: "Web Slide ภาษาไทยอธิบาย 44 Features จากเอกสารทางการ OpenAI",
       officialOverview: "https://learn.chatgpt.com/docs/features",
-      checkedAt: "21 ธันวาคม 2026",
-      counts: { workflows: 9, capabilities: 13, sites: 6, dots: 6, space: 5, reference: 4 }
+      checkedAt: "28 ธันวาคม 2026",
+      counts: { workflows: 9, capabilities: 13, sites: 6, dots: 7, space: 5, reference: 4 }
     },
     categories: {
       workflows: { label: "Workflows", thai: "จัดงานให้เดินต่อ", code: "W" },
